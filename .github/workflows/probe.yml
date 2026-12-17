@@ -1,13 +1,33 @@
 name: schedule probe
 # GitHub Actions の schedule が起動するかの切り分け用。確認後にリポジトリごと削除する。
-# cron を 15 分ごとの 4 行に分け、どの式で起動したかを実行の名前に出す。
+# 毎時 7 分の日次の式を 24 行に分け、どの式(予定の UTC 時刻)で起動したかを実行の名前に出す。
 run-name: Probe ${{ github.event.schedule || 'manual' }}
 on:
   schedule:
-    - cron: '0 * * * *'
-    - cron: '15 * * * *'
-    - cron: '30 * * * *'
-    - cron: '45 * * * *'
+    - cron: '7 0 * * *'
+    - cron: '7 1 * * *'
+    - cron: '7 2 * * *'
+    - cron: '7 3 * * *'
+    - cron: '7 4 * * *'
+    - cron: '7 5 * * *'
+    - cron: '7 6 * * *'
+    - cron: '7 7 * * *'
+    - cron: '7 8 * * *'
+    - cron: '7 9 * * *'
+    - cron: '7 10 * * *'
+    - cron: '7 11 * * *'
+    - cron: '7 12 * * *'
+    - cron: '7 13 * * *'
+    - cron: '7 14 * * *'
+    - cron: '7 15 * * *'
+    - cron: '7 16 * * *'
+    - cron: '7 17 * * *'
+    - cron: '7 18 * * *'
+    - cron: '7 19 * * *'
+    - cron: '7 20 * * *'
+    - cron: '7 21 * * *'
+    - cron: '7 22 * * *'
+    - cron: '7 23 * * *'
   workflow_dispatch:
 permissions: {}
 jobs:
